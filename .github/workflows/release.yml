@@ -1,0 +1,19 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git archive --format=zip --prefix=ShareFolder/ -o ShareFolder.zip HEAD run.bat README.md docs src
+      - run: sha256sum -b ShareFolder.zip > ShareFolder.zip.sha256
+      - run: gh release create "${{ github.ref_name }}" ShareFolder.zip ShareFolder.zip.sha256 --title "ShareFolder ${{ github.ref_name }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -9,3 +9,4 @@ Opens and closes one password-protected Windows shared folder for passing files 
 - Never open the share while a physical network is set to Public.
 - Never print, log or save the password.
 - `status` is read-only and needs no admin rights. The other actions change Windows settings: do not run them, let the user do it.
+- A pushed version tag (`v0.1.1`) runs `.github/workflows/release.yml`, which publishes `ShareFolder.zip` and its `.sha256` file. A new top-level file that users need must be added to the `git archive` line there.
