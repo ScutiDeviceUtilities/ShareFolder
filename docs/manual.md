@@ -21,6 +21,10 @@ The script then shows the folder, its network address and the account name.
 
 Choose **2) Close**. The files stay in the folder. A restart also closes it.
 
+## Check for updates
+
+Choose **4) Check for updates**. It asks GitHub for the newest version and shows the download address. To update, choose **2) Close**, then replace this folder with the one from the new ZIP. Your password and files stay.
+
 ## Problems
 
 | Problem | What to do |

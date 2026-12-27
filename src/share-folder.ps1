@@ -1,7 +1,7 @@
 # Open and close one password-protected shared folder for passing files between PCs.
-# Usage: run.bat [on|off|status|password]   (no argument: menu)
+# Usage: run.bat [on|off|status|password|update]   (no argument: menu)
 param(
-    [ValidateSet('menu', 'on', 'off', 'status', 'password')][string]$Action = 'menu',
+    [ValidateSet('menu', 'on', 'off', 'status', 'password', 'update')][string]$Action = 'menu',
     [string]$Folder = (Join-Path $env:USERPROFILE 'Transfer')
 )
 
@@ -9,6 +9,7 @@ $ErrorActionPreference = 'Stop'
 $ShareName = 'Transfer'
 $UserName = 'FileTransfer'
 $Marker = 'Made by share-folder.ps1'
+$Repository = 'ScutiDeviceUtilities/ShareFolder'
 $Account = "$env:COMPUTERNAME\$UserName"
 
 function Test-Admin {
@@ -88,6 +89,19 @@ function Show-Status {
     Write-Host "  Sign in as:       $Account"
 }
 
+function Show-Update {
+    $latest = (Invoke-RestMethod -Uri "https://api.github.com/repos/$Repository/releases/latest" -TimeoutSec 15).tag_name
+    # The release workflow writes this file; a copy of the source has none.
+    $file = Join-Path $PSScriptRoot '..\version.txt'
+    $current = if (Test-Path -LiteralPath $file) { (Get-Content -LiteralPath $file -TotalCount 1).Trim() } else { 'unknown' }
+    Write-Host "This version: $current, newest version: $latest"
+    if ($current -ne 'unknown' -and [version]$latest.TrimStart('v') -le [version]$current.TrimStart('v')) {
+        Write-Host 'You have the newest version.'
+        return
+    }
+    Write-Host "Download: https://github.com/$Repository/releases/latest"
+}
+
 function Invoke-Action([string]$Name) {
     try {
         switch ($Name) {
@@ -95,13 +109,14 @@ function Invoke-Action([string]$Name) {
             'off' { Close-Share; Show-Status }
             'password' { Set-SharePassword }
             'status' { Show-Status }
+            'update' { Show-Update }
         }
     } catch {
         Write-Host "Failed: $($_.Exception.Message)" -ForegroundColor Red
     }
 }
 
-if ($Action -eq 'status') { Invoke-Action status; return }
+if ($Action -in 'status', 'update') { Invoke-Action $Action; return }
 
 if (-not (Test-Admin)) {
     $arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" $Action -Folder `"$Folder`""
@@ -115,12 +130,12 @@ if ($Action -ne 'menu') {
     return
 }
 
-$choices = @{ '1' = 'on'; '2' = 'off'; '3' = 'password' }
+$choices = @{ '1' = 'on'; '2' = 'off'; '3' = 'password'; '4' = 'update' }
 while ($true) {
     Write-Host ''
     Invoke-Action status
-    Write-Host "`n  1) Open`n  2) Close`n  3) Change password`n  4) Quit`n"
+    Write-Host "`n  1) Open`n  2) Close`n  3) Change password`n  4) Check for updates`n  5) Quit`n"
     $choice = Read-Host 'Choose'
-    if ($choice -eq '4') { return }
+    if ($choice -eq '5') { return }
     if ($choices.ContainsKey($choice)) { Invoke-Action $choices[$choice] }
 }
