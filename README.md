@@ -19,7 +19,7 @@ Both laptops need the app. Get `ShareFolder-Setup.exe` from the [newest release]
 
 Needs [pnpm](https://pnpm.io), [Rust](https://rustup.rs) with the Visual Studio C++ build tools, and [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer.
 
-`run.bat` is the menu: **1)** starts the app for development, **2)** builds `dist\ShareFolder-Setup.exe`, **3)** opens the old script that shared a Windows folder.
+`run.bat` is the menu: **1)** starts the app for development, **2)** builds `dist\ShareFolder-Setup.exe`.
 
 - Tests: `pnpm test` and `cargo test --manifest-path src-tauri/Cargo.toml`
 - The pages alone, with made-up data: `pnpm dev`, then open http://localhost:26518

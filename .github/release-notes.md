@@ -1,7 +1,5 @@
 Shares a folder directly between Windows 11 laptops on the same network, encrypted and without the internet. The host decides who joins and whether they may only look or also change files.
 
-This is the first version of the app. It has not yet been tested between two real laptops.
-
 ## Install
 Both laptops need the app.
 

@@ -12,4 +12,3 @@ Tauri 2 app (Rust, Vue) that shares a folder directly between Windows 11 laptops
 - The version stands in `package.json` only. Never change `AppId` in `packaging/installer.iss`.
 - `.github/release-notes.md`, `README.md` and `docs/manual.md` give the same install steps.
 - `packaging/installer_existing.iss` is a copy shared with other projects: do not change it only here.
-- `legacy/` is the old script. Do not change or run it; it goes when the app works on both laptops and the user agrees.
