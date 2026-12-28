@@ -1,12 +1,13 @@
-Passes files between Windows 11 laptops on the same network through one shared folder that is open only while you need it.
+Shares a folder directly between Windows 11 laptops on the same network, encrypted and without the internet. The host decides who joins and whether they may only look or also change files.
+
+This is the first version of the app. It has not yet been tested between two real laptops.
 
 ## Install
-Only the laptop that shares the folder needs this. There is no installer.
+Both laptops need the app.
 
-1. Download `ShareFolder.zip` and unpack it to a place of your own, for example Documents.
-2. Double-click `run.bat` and approve the admin prompt. The script is not signed, so Windows may warn.
-3. Choose **1) Open**. The first time, choose a password of at least 8 characters.
-4. On the other laptop, type the address the script shows (`\\LAPTOP-NAME\Transfer`) in File Explorer. Sign in with the account name it shows and your password.
-5. Choose **2) Close** when you are done. A restart also closes the folder.
+1. Run `ShareFolder-Setup.exe`. It is not signed, so Windows may warn: choose **More info**, then **Run anyway**. When the app is already installed, Setup offers to update, repair, move or uninstall it.
+2. On one laptop choose **Host a connection** and pick a folder.
+3. On the other choose **Join a host** and press the host on the radar.
+4. Check that both show the same 6-digit code, then accept on the host.
 
-Problems and removal: see the [manual](https://github.com/ScutiDeviceUtilities/ShareFolder/blob/main/docs/manual.md). To check the download, compare its SHA256 with `ShareFolder.zip.sha256`.
+Coming from version 0.1, the script: see "From version 0.1" in the [manual](https://github.com/ScutiDeviceUtilities/ShareFolder/blob/main/docs/manual.md), which also covers problems and removal. To check the download, compare its SHA256 with `ShareFolder-Setup.exe.sha256`.

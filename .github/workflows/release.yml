@@ -9,13 +9,16 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      # "Check for updates" compares this file with the newest release.
-      - run: echo "${{ github.ref_name }}" > version.txt
-      - run: git archive --format=zip --prefix=ShareFolder/ --add-file=version.txt -o ShareFolder.zip HEAD run.bat README.md docs src
-      - run: sha256sum -b ShareFolder.zip > ShareFolder.zip.sha256
-      - run: gh release create "${{ github.ref_name }}" ShareFolder.zip ShareFolder.zip.sha256 --title "ShareFolder ${{ github.ref_name }}" --notes-file .github/release-notes.md --generate-notes
+      - uses: pnpm/action-setup@v4
+      # The app, its update check and Setup all read this version.
+      - run: pnpm pkg set "version=$("${{ github.ref_name }}".TrimStart("v"))"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: choco install innosetup --yes --no-progress
+      - run: packaging/build.ps1
+      - run: gh release create "${{ github.ref_name }}" dist/ShareFolder-Setup.exe dist/ShareFolder-Setup.exe.sha256 --title "ShareFolder ${{ github.ref_name }}" --notes-file .github/release-notes.md --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

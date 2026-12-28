@@ -22,3 +22,6 @@ build/
 *.key
 *.pfx
 *.p12
+
+target/
+src-tauri/gen/
